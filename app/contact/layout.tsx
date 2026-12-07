@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'Contact | Solomon Media Group',
+  title: 'Contact',
   description: 'Contact Solomon Media Group.'
 };
 

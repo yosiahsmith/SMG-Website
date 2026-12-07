@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import TeamGrid, { TeamMember } from '../../components/TeamGrid';
 
-export const metadata = { title: 'Meet the Team | Solomon Media Group', description: 'Meet the people and agents building Solomon Media Group.' };
+export const metadata = { title: 'Meet the Team', description: 'Meet the people and agents building Solomon Media Group.' };
 
 const members: TeamMember[] = [
   { name: 'Yosiah Smith', email: 'ysmith@solomedia.group', title: 'FOUNDER', position: 'CEO', pfp: '', overview: 'Building SMG around growth infrastructure, automatic reception, acquisition, and the systems that connect them.', bio: 'Focused on building useful technology and scalable systems that turn business growth into something repeatable.' },
