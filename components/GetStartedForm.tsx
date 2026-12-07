@@ -2,13 +2,24 @@
 
 import { FormEvent, useState } from 'react';
 import styles from './GetStartedForm.module.css';
+import { Honeypot } from './Honeypot';
+import { submitLead } from '../lib/submit-lead';
 
 export default function GetStartedForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setError('');
+    setSending(true);
+    const data = new FormData(event.currentTarget);
+    data.set('source', 'get-started');
+    const result = await submitLead(data);
+    setSending(false);
+    if (result.ok) setSubmitted(true);
+    else setError(result.error);
   }
 
   if (submitted) {
@@ -72,9 +83,12 @@ export default function GetStartedForm() {
         <textarea name="context" className={styles.short} placeholder="Current setup, sales process, call volume, lead flow, etc." />
       </label>
 
+      <Honeypot />
+      {error ? <p className="form-error" role="alert">{error}</p> : null}
+
       <div className={styles.footer}>
         <p>Your information is used to understand the opportunity and determine the right next step.</p>
-        <button type="submit" className="btn">Submit Request <span>→</span></button>
+        <button type="submit" className="btn" disabled={sending}>{sending ? 'Sending…' : 'Submit Request'} <span>→</span></button>
       </div>
     </form>
   );
