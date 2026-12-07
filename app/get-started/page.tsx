@@ -1,7 +1,7 @@
 import GetStartedForm from './GetStartedForm';
 
 export const metadata = {
-  title: 'Get Started | Solomon Media Group',
+  title: 'Get Started',
   description: 'Tell Solomon Media Group about your business, goals, and growth bottlenecks.'
 };
 
