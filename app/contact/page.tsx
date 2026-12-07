@@ -1,13 +1,24 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
+import { Honeypot } from '../../components/Honeypot';
+import { submitLead } from '../../lib/submit-lead';
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setError('');
+    setSending(true);
+    const data = new FormData(event.currentTarget);
+    data.set('source', 'contact');
+    const result = await submitLead(data);
+    setSending(false);
+    if (result.ok) setSubmitted(true);
+    else setError(result.error);
   }
 
   return (
@@ -47,7 +58,9 @@ export default function Contact() {
                   <span>Comment</span>
                   <textarea name="comment" placeholder="How can we help?" rows={7} required />
                 </label>
-                <button type="submit" className="btn">Send Message <span>→</span></button>
+                <Honeypot />
+                {error ? <p className="form-error" role="alert">{error}</p> : null}
+                <button type="submit" className="btn" disabled={sending}>{sending ? 'Sending…' : 'Send Message'} <span>→</span></button>
               </form>
             )}
           </div>

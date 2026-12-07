@@ -4,6 +4,8 @@ import { FormEvent, Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import careers from '../../../data/careers.json';
+import { Honeypot } from '../../../components/Honeypot';
+import { submitLead } from '../../../lib/submit-lead';
 
 function ApplicationForm() {
   const params = useSearchParams();
@@ -13,10 +15,19 @@ function ApplicationForm() {
     ? requested
     : 'General Application';
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    setError('');
+    setSending(true);
+    const data = new FormData(e.currentTarget);
+    data.set('source', 'career application');
+    const result = await submitLead(data);
+    setSending(false);
+    if (result.ok) setSubmitted(true);
+    else setError(result.error);
   }
 
   if (submitted) {
@@ -103,8 +114,10 @@ function ApplicationForm() {
             <textarea id="cover" name="cover" placeholder="Anything else you'd like us to know?" />
           </div>
 
-          <button className="btn" type="submit">
-            Submit application <span>→</span>
+          <Honeypot />
+          {error ? <p className="form-error" role="alert">{error}</p> : null}
+          <button className="btn" type="submit" disabled={sending}>
+            {sending ? 'Sending…' : 'Submit application'} <span>→</span>
           </button>
         </form>
       </div>
