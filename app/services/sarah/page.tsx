@@ -24,7 +24,7 @@ export default function Sarah() {
             <p className="lead">Sarah is SMG's Automatic Receptionist, built to handle inbound conversations, scheduling, confirmations, transfers, and the routine work that keeps your team from answering every call.</p>
             <div className="actions page-actions">
               <Link className="btn" href="/get-started">Get Sarah <ArrowUpRight size={16} /></Link>
-              <a className="text-link" href="https://calendly.com/solomedia-group/new-meeting" target="_blank" rel="noreferrer">Schedule a Discovery Call <ArrowUpRight size={15} /></a>
+              <a className="text-link" href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer">Schedule a Discovery Call <ArrowUpRight size={15} /></a>
             </div>
           </div>
           <div className="sarah-hero-visual">
@@ -68,8 +68,16 @@ export default function Sarah() {
         </section>
 
         <section className="pricing-panel">
-          <div><span className="eyebrow">SARAH</span><h2>Starts at<br />$997 / month</h2><p>Plus a one-time $225 setup/service charge. Tiered pricing may be introduced as the product expands.</p></div>
-          <div className="pricing-side"><span>BUILT FOR</span><strong>Businesses where a missed call can mean a missed customer.</strong></div>
+          <div>
+            <span className="eyebrow">SARAH</span>
+            <h2>Pricing depends on your call volume.</h2>
+            <p><a href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer">Book a quick call and we'll give you a quote.</a></p>
+          </div>
+          <div className="pricing-side">
+            <span>NEXT STEP</span>
+            <strong>A short discovery call is the place to talk through pricing for your business.</strong>
+            <a className="btn" href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer">Book a quick call</a>
+          </div>
         </section>
 
         <div className="actions page-actions"><Link className="text-link" href="/services">Back to services <ArrowRight size={15} /></Link></div>

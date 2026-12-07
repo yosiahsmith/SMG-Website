@@ -17,10 +17,10 @@ export default function Home() {
             <h1>Automatic Receptionists for businesses that <em>can't afford to miss a call.</em></h1>
             <p className="hero-lead">Sarah answers calls, handles routine questions, books appointments, and routes urgent conversations—so your business can stay responsive without adding another full-time employee.</p>
             <div className="actions">
-              <a className="btn" href="https://calendly.com/solomedia-group/new-meeting" target="_blank" rel="noreferrer"><Phone size={16} /> Schedule a Discovery Call <ArrowUpRight size={16} /></a>
+              <a className="btn" href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer"><Phone size={16} /> Schedule a Discovery Call <ArrowUpRight size={16} /></a>
               <Link className="btn secondary" href="/services/sarah">Meet Sarah <ArrowRight size={16} /></Link>
             </div>
-            <p className="hero-note">Ready to talk? <a href="https://calendly.com/solomedia-group/new-meeting" target="_blank" rel="noreferrer">Schedule a discovery call.</a></p>
+            <p className="hero-note">Ready to talk? <a href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer">Schedule a discovery call.</a></p>
           </div>
           <SarahFlow />
         </div>
@@ -78,7 +78,7 @@ export default function Home() {
       <section className="band band-home">
         <div className="shell band-grid">
           <div><span className="eyebrow light-eyebrow">START A CONVERSATION</span><h2>Let's talk about what your business needs.</h2></div>
-          <div><p>Tell us about your business, your current workflow, and where you want your front desk to perform better. We'll use the discovery call to map out the right next step.</p><a className="btn darkbtn" href="https://calendly.com/solomedia-group/new-meeting" target="_blank" rel="noreferrer"><Phone size={16} /> Schedule a Discovery Call <ArrowUpRight size={16} /></a></div>
+          <div><p>Tell us about your business, your current workflow, and where you want your front desk to perform better. We'll use the discovery call to map out the right next step.</p><a className="btn darkbtn" href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer"><Phone size={16} /> Schedule a Discovery Call <ArrowUpRight size={16} /></a></div>
         </div>
       </section>
     </main>
