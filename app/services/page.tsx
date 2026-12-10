@@ -1,37 +1,48 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { FinalBand, PageHero } from '../../components/marketing';
 
-export const metadata = { title: 'Services', description: 'Explore Solomon Media Group Lead Acquisition and Sarah Automatic Receptionist.' };
+export const metadata: Metadata = {
+  title: 'Services',
+  description: 'Solomon Media Group offers Sarah, an AI receptionist, and lead acquisition. Both are monthly retainers. Book a 15-minute discovery call for a quote.',
+  alternates: { canonical: 'https://solomedia.group/services' },
+};
 
 export default function Services() {
   return (
-    <main className="page services-page">
+    <main className="page">
       <div className="shell">
-        <span className="eyebrow">SERVICES & PRODUCTS</span>
-        <h1>Two ways to build a stronger front end for growth.</h1>
-        <p className="lead">SMG is a performance-oriented growth agency focused on the systems that create and capture demand. Right now, that means two offerings.</p>
-
-        <section className="service-showcase">
-          <Link className="service-large-card" href="/services/lead-generation">
-            <div className="service-card-top"><span>01 / LEAD ACQUISITION</span><ArrowUpRight size={21} /></div>
-            <div className="service-card-body"><h2>Qualified demand.<br /><em>Built around your business.</em></h2><p>Meta Ads, lead qualification, and job booking as one connected acquisition offer. We build around your market, offer economics, and sales process—not a generic campaign template.</p></div>
-            <div className="service-card-bottom"><span>Paid acquisition</span><span>Qualification</span><span>Booking</span><span>Optimization</span></div>
+        <PageHero
+          eyebrow="Services"
+          title={<>Two ways to stop leaving <em>work on the table.</em></>}
+          lead="Sarah answers the calls you already get. Lead acquisition brings in more of the right ones. Both are monthly retainers, and neither has a public price."
+        />
+        <div className="card-grid">
+          <Link className="offer-card offer-featured" href="/services/sarah">
+            <div>
+              <span className="kicker">01 · Sarah</span>
+              <h2>Your front desk, when nobody can pick up.</h2>
+              <p>An AI receptionist for inbound calls, routine questions, booking, confirmations, and transfers.</p>
+            </div>
+            <span className="go">Meet Sarah</span>
           </Link>
-
-          <Link className="service-large-card sarah-card" href="/services/sarah">
-            <div className="service-card-top"><span>02 / SARAH / AUTOMATIC RECEPTIONIST</span><ArrowUpRight size={21} /></div>
-            <div className="service-image-wrap"><img src="/sarah/sarah-portrait.webp" alt="Sarah, SMG's Automatic Receptionist" /></div><div className="service-card-body"><h2>Your always-on<br /><em>front desk.</em></h2><p>Sarah answers inbound calls, handles routine questions, schedules appointments, sends confirmations, transfers calls, and helps businesses capture opportunities that would otherwise be missed.</p></div>
-            <div className="service-card-bottom"><span>Calls</span><span>Scheduling</span><span>Confirmations</span><span>Transfers</span></div>
+          <Link className="offer-card" href="/services/lead-generation">
+            <div>
+              <span className="kicker">02 · Lead acquisition</span>
+              <h2>Qualified demand, from ad to booked job.</h2>
+              <p>Paid campaigns, qualification, and booking as one offer, built around your market and your sales process.</p>
+            </div>
+            <span className="go">See lead acquisition</span>
           </Link>
+        </div>
+        <section className="section">
+          <div className="split">
+            <h2>Why only two?</h2>
+            <p>Ads, qualification, booking, and answering are pieces of the same front door. We do not sell them as a long menu of disconnected services. If you are not sure which one you need, the discovery call is how we sort that out.</p>
+          </div>
         </section>
-
-        <section className="service-note">
-          <div><span className="eyebrow">WHY ONLY TWO?</span><h2>Because the pieces work better together than they sound on a menu.</h2></div>
-          <p>Paid acquisition, qualification, booking, and automation are capabilities inside the systems we build—not six separate services we are trying to sell you.</p>
-        </section>
-
-        <div className="actions page-actions"><Link className="btn" href="/get-started">Talk to SMG <ArrowUpRight size={16} /></Link></div>
       </div>
+      <FinalBand title="Tell us which door is the problem." body="Book a 15-minute call. We will tell you whether you need Sarah, lead acquisition, or both — and quote it from your call volume and the work involved. There is no public price list." />
     </main>
   );
 }
