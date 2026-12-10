@@ -25,8 +25,8 @@ export default function GetStartedForm() {
     <form className={styles.form} onSubmit={handleSubmit}>
       <div className={styles.heading}>
         <span className={styles.tag}>TELL US ABOUT THE BUSINESS</span>
-        <h3>Let&apos;s find the bottleneck.</h3>
-        <p>Give us enough context to understand what you sell, who you serve, and what you want more of.</p>
+        <h3>A few details are enough.</h3>
+        <p>What you sell, who you serve, and whether you need Sarah, lead acquisition, or both.</p>
       </div>
 
       <div className={styles.grid}>

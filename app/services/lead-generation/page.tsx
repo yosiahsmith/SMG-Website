@@ -1,37 +1,72 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { CallActions, FinalBand, PageHero, RuleList } from '../../../components/marketing';
 
-export const metadata = { title: 'Lead Acquisition', description: 'SMG Lead Acquisition connects Meta Ads, qualification, and job booking into one performance-oriented system.' };
+export const metadata: Metadata = {
+  title: 'Lead acquisition',
+  description: 'Lead acquisition from Solomon Media Group connects paid campaigns, qualification, and booking. Monthly retainer. Book a 15-minute call for a quote.',
+  alternates: { canonical: 'https://solomedia.group/services/lead-generation' },
+};
 
 const pieces = [
-  ['01', 'Acquire', 'Put the right offer in front of the right market through Meta Ads and a campaign built around the economics of the business.'],
-  ['02', 'Capture', 'Give interested prospects a clear path to respond so demand is captured instead of lost.'],
-  ['03', 'Qualify', 'Separate real opportunities from noise so the business can spend time on prospects that actually fit.'],
-  ['04', 'Book', 'Move qualified demand toward a call, appointment, or booked job with the next action connected to the system.'],
+  { title: 'Acquire', text: 'Put the offer in front of the right market with a campaign built around the economics of the business, including Meta ads when that is the right channel.' },
+  { title: 'Capture', text: 'Give interested people a clear way to respond so demand is not left on the table.' },
+  { title: 'Qualify', text: 'Separate real opportunities from noise so your team spends time on prospects that fit.' },
+  { title: 'Book', text: 'Move a qualified person toward a call, an appointment, or a booked job.' },
 ];
 
 export default function LeadAcquisition() {
   return (
-    <main className="page service-detail-page">
+    <main className="page">
       <div className="shell">
-        <span className="eyebrow">SMG / LEAD ACQUISITION</span>
-        <h1>More than leads.<br /><em>A path to booked business.</em></h1>
-        <p className="lead">Lead Acquisition is SMG's end-to-end paid acquisition offer: campaigns, qualification, and job booking designed as one system.</p>
+        <PageHero
+          eyebrow="Lead acquisition"
+          title={<>More than leads. <em>A path to booked work.</em></>}
+          lead="Lead acquisition is the paid side of the front door: campaigns, qualification, and booking designed as one system, on a monthly retainer."
+        >
+          <CallActions secondaryLabel="Get started" />
+        </PageHero>
 
-        <section className="detail-hero-panel">
-          <div><span>THE OFFER</span><strong>AD → QUALIFIED LEAD → BOOKED OPPORTUNITY</strong></div>
-          <p>We do not treat lead generation as the finish line. The value is in what happens after someone raises their hand.</p>
+        <section className="price-panel" aria-label="The offer">
+          <div>
+            <p className="eyebrow">The offer</p>
+            <h2>Ad, then a qualified lead, then a booked opportunity.</h2>
+            <p>We do not treat a form fill as the finish line. The value is what happens after someone raises a hand.</p>
+          </div>
+          <div className="aside">
+            <strong>Pricing depends on the work. Book a quick call and we will give you a quote.</strong>
+          </div>
         </section>
 
-        <section className="detail-process">
-          <div className="section-head compact-head"><div><span className="eyebrow">END TO END</span><h2>Every stage has<br />a job to do.</h2></div><p>Acquisition, qualification, and conversion are connected so performance can be judged by business outcomes.</p></div>
-          <div className="process-list">{pieces.map(([n,t,d]) => <div className="process-row" key={n}><span className="process-no">{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
+        <section className="section" aria-labelledby="stages">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">End to end</p>
+              <h2 id="stages">Every stage has a job.</h2>
+            </div>
+            <p>Acquisition, qualification, and booking stay connected so you can judge the work by opportunities, not by a busy dashboard.</p>
+          </div>
+          <RuleList items={pieces} />
         </section>
 
-        <section className="economics-panel"><span className="eyebrow">WHAT WE BUILD AROUND</span><div className="economics-grid"><div><strong>Your offer</strong><span>What makes the right customer say yes?</span></div><div><strong>Your market</strong><span>Who is worth acquiring?</span></div><div><strong>Your economics</strong><span>What does a new customer actually mean?</span></div><div><strong>Your sales capacity</strong><span>What can your team realistically handle?</span></div></div></section>
-
-        <div className="actions page-actions"><Link className="btn" href="/get-started">Talk about Lead Acquisition <ArrowUpRight size={16} /></Link><Link className="textlink" href="/services">Back to services <ArrowRight size={15} /></Link></div>
+        <section className="section" aria-labelledby="around">
+          <p className="eyebrow">What we build around</p>
+          <h2 id="around" style={{ marginBottom: 20 }}>Your offer, your market, your capacity.</h2>
+          <ul className="include-grid">
+            <li><h3>Your offer</h3><p>What makes the right customer say yes?</p></li>
+            <li><h3>Your market</h3><p>Who is actually worth acquiring?</p></li>
+            <li><h3>Your economics</h3><p>What does a new customer mean for the business?</p></li>
+            <li><h3>Your capacity</h3><p>What can your team realistically handle?</p></li>
+          </ul>
+          <p style={{ marginTop: 28 }}>
+            <Link className="text-link" href="/services">Back to services</Link>
+          </p>
+        </section>
       </div>
+      <FinalBand
+        title="If the phones are quiet, start here."
+        body="Book a 15-minute call. We will tell you whether lead acquisition, Sarah, or both is the right next step, and quote it from the work — not from a public price list."
+      />
     </main>
   );
 }

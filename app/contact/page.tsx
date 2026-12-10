@@ -13,16 +13,17 @@ export default function Contact() {
   return (
     <main className="page contact-page">
       <div className="shell">
-        <span className="eyebrow">CONTACT SMG</span>
-        <h1>Have a question?<br /><em>Let's talk.</em></h1>
-        <p className="lead">Send us a message and the team at Solomon Media Group will get back to you.</p>
+        <span className="eyebrow">Contact</span>
+        <h1>Have a question?<br /><em>Book the call or write.</em></h1>
+        <p className="lead">The fastest way to talk is a 15-minute discovery call. If you would rather write, send a message and we will get back to you.</p>
 
         <section className="contact-layout">
           <div className="contact-copy">
-            <span className="eyebrow">GET IN TOUCH</span>
-            <h2>Keep it simple.</h2>
-            <p>Whether you have a question about SMG, our services, or something else entirely, send us a message below.</p>
-            <a href="mailto:info@solomedia.group" className="contact-email">info@solomedia.group</a>
+            <span className="eyebrow">Prefer to talk</span>
+            <h2>Book a quick call.</h2>
+            <p>Fifteen minutes. We will ask how your phones work and quote you based on call volume.</p>
+            <a className="btn" href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noopener noreferrer">Book a quick call<span className="sr-only"> (opens in a new tab)</span></a>
+            <p><a href="mailto:info@solomedia.group" className="contact-email">info@solomedia.group</a></p>
           </div>
 
           <div className="card contact-form-card">

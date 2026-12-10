@@ -1,24 +1,43 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import GetStartedForm from './GetStartedForm';
+import { BookCall, PageHero } from '../../components/marketing';
 
-export const metadata = {
-  title: 'Get Started',
-  description: 'Tell Solomon Media Group about your business, goals, and growth bottlenecks.'
+export const metadata: Metadata = {
+  title: 'Get started',
+  description: 'Tell Solomon Media Group about your business, or book a 15-minute discovery call. Pricing depends on call volume and is quoted on the call.',
+  alternates: { canonical: 'https://solomedia.group/get-started' },
 };
 
 export default function GetStarted() {
   return (
-    <main className="page get-started-page">
+    <main className="page">
       <div className="shell">
-        <span className="eyebrow">GET STARTED</span>
-        <h1>Let&apos;s figure out where the opportunity is.</h1>
-        <p className="lead">Tell us what you sell, who you serve, and what you want more of. The first conversation is about fit—not forcing a package onto your business.</p>
+        <PageHero
+          eyebrow="Get started"
+          title={<>Tell us about the business, <em>or book the call.</em></>}
+          lead="The fastest path is a 15-minute discovery call. If you would rather write first, the form below is enough for us to see whether Sarah, lead acquisition, or both is the right conversation."
+        >
+          <div className="actions">
+            <BookCall />
+          </div>
+          <p className="hero-note">Pricing depends on your call volume. We quote it on the call. Nothing on this form is a public price.</p>
+        </PageHero>
 
-        <section className="start-options">
-          <div className="start-option"><span>01</span><h2>Need more qualified demand?</h2><p>Explore Lead Acquisition: paid acquisition, qualification, and job booking built into one connected offer.</p></div>
-          <div className="start-option"><span>02</span><h2>Missing calls or booking opportunities?</h2><p>Explore Sarah: an Automatic receptionist for inbound calls, scheduling, confirmations, and transfers.</p></div>
+        <section className="start-options" aria-label="What you might need">
+          <div className="start-option">
+            <span>01</span>
+            <h2>Missing calls?</h2>
+            <p>Sarah is the AI receptionist: inbound calls, routine questions, scheduling, confirmations, and transfers. <Link href="/services/sarah">See Sarah</Link>.</p>
+          </div>
+          <div className="start-option">
+            <span>02</span>
+            <h2>Need more of the right demand?</h2>
+            <p>Lead acquisition is paid campaigns, qualification, and booking on a retainer. <Link href="/services/lead-generation">See lead acquisition</Link>.</p>
+          </div>
         </section>
 
-        <section className="start-form-section">
+        <section className="start-form-section" aria-label="Get started form">
           <GetStartedForm />
         </section>
       </div>
