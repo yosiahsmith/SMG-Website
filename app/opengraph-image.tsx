@@ -19,18 +19,18 @@ export default function OpenGraphImage() {
           padding: '72px',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 22, letterSpacing: 3, textTransform: 'uppercase', color: '#a4a4a0' }}>
+        <div style={{ display: 'flex', fontSize: 22, letterSpacing: 3, textTransform: 'uppercase', color: '#c8c8c4' }}>
           Solomon Media Group
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 980 }}>
           <div style={{ display: 'flex', fontSize: 68, lineHeight: 1.05, letterSpacing: -1.5 }}>
             Sarah answers the calls your team cannot get to.
           </div>
-          <div style={{ display: 'flex', marginTop: 28, fontSize: 28, lineHeight: 1.4, color: '#c8c8c4' }}>
+          <div style={{ display: 'flex', marginTop: 28, fontSize: 28, lineHeight: 1.4, color: '#a4a4a0' }}>
             An AI receptionist for local businesses. Book a 15-minute discovery call.
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 24, color: '#f5f5f3' }}>solomedia.group</div>
+        <div style={{ display: 'flex', fontSize: 24, color: '#c8c8c4' }}>solomedia.group</div>
       </div>
     ),
     { ...size },

@@ -17,10 +17,10 @@ const ABOUT_LINKS = [
 export function LogoMark() {
   return (
     <svg className={styles.logoMark} viewBox="0 0 500 500" aria-hidden="true">
-      <circle cx="250" cy="250" r="181" fill="#f3f3ef" stroke="#090909" strokeWidth="8" />
-      <text x="250" y="273" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="61" fontWeight="400" letterSpacing="-3" fill="#090909">Solomon</text>
-      <path d="M112 281 H388" fill="none" stroke="#090909" strokeWidth="5" />
-      <text x="250" y="299" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="12" letterSpacing="7" fill="#090909">MEDIA GROUP</text>
+      <circle cx="250" cy="250" r="181" fill="#F2EEE5" stroke="#050505" strokeWidth="8" />
+      <text x="250" y="273" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="61" fontWeight="400" letterSpacing="-3" fill="#050505">Solomon</text>
+      <path d="M112 281 H388" fill="none" stroke="#050505" strokeWidth="5" />
+      <text x="250" y="299" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontSize="12" letterSpacing="7" fill="#050505">MEDIA GROUP</text>
     </svg>
   );
 }
