@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata: Metadata = pageMetadata({
   title: 'Client login',
   description: 'Client portal for Solomon Media Group. The portal is on client.solomedia.group.',
-  alternates: { canonical: 'https://solomedia.group/client-login' },
-};
+  path: '/client-login',
+});
 
 export default function ClientLoginPage() {
   return (

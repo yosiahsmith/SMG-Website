@@ -1,9 +1,12 @@
 import Link from 'next/link';
 
-export const metadata = {
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata = pageMetadata({
   title: 'Privacy Policy',
   description: 'Privacy Policy for Solomon Media Group. Effective September 15, 2025.',
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPolicy() {
   return (

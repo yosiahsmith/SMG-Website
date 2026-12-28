@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FinalBand, PageHero } from '../../components/marketing';
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata: Metadata = pageMetadata({
   title: 'Services',
   description: 'Solomon Media Group offers Sarah, an AI receptionist, and lead acquisition. Both are monthly retainers. Book a 15-minute discovery call for a quote.',
-  alternates: { canonical: 'https://solomedia.group/services' },
-};
+  path: '/services',
+});
 
 export default function Services() {
   return (

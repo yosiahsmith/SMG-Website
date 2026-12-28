@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { LogoMark, Nav } from './Nav';
+import TalkToSarahWidget from './talk-to-sarah/TalkToSarahWidget';
 
 const ChessEgg = dynamic(() => import('./chess/ChessEgg'), { ssr: false });
 
@@ -83,6 +84,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <Nav />
       <div id="content">{children}</div>
       <Footer />
+      <TalkToSarahWidget />
     </>
   );
 }

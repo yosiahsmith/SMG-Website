@@ -1,17 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CallActions, CallExample, FinalBand, PageHero, RuleList } from '../../../components/marketing';
+import TalkToSarahTrigger from '../../../components/talk-to-sarah/TalkToSarahTrigger';
+import { pageMetadata } from '../../../lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Sarah, AI receptionist',
   description: 'Sarah answers inbound calls, books appointments, confirms them, and transfers urgent conversations for local businesses. Book a 15-minute discovery call.',
-  openGraph: {
-    title: 'Sarah, an AI receptionist',
-    description: 'Sarah answers inbound calls, books appointments, and routes urgent conversations. Pricing depends on call volume. Book a 15-minute discovery call.',
-    url: 'https://solomedia.group/services/sarah',
-  },
-  alternates: { canonical: 'https://solomedia.group/services/sarah' },
-};
+  path: '/services/sarah',
+});
 
 const does = [
   { title: 'Answers', text: 'Gives callers a professional first response without making your team pick up every routine call.' },
@@ -37,6 +34,9 @@ export default function Sarah() {
             lead="Sarah answers inbound calls, handles routine questions, books appointments, sends confirmations, and transfers the conversations that need a person."
           >
             <CallActions secondaryLabel="Get started" />
+            <div className="actions">
+              <TalkToSarahTrigger />
+            </div>
           </PageHero>
           <CallExample />
         </div>

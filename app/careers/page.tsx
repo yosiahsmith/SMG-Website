@@ -1,7 +1,13 @@
 import careers from '../../data/careers.json';
 import CareerCard from '../../components/CareerCard';
 
-export const metadata = { title: 'Careers', description: 'Open roles at Solomon Media Group in Wichita and remote. Apply for a listed position or send a general application.', alternates: { canonical: 'https://solomedia.group/careers' } };
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Careers',
+  description: 'Open roles at Solomon Media Group in Wichita and remote. Apply for a listed position or send a general application.',
+  path: '/careers',
+});
 
 export default function Careers(){
   const openRoles = careers.roles.filter(role => role.active);

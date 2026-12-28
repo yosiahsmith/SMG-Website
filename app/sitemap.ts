@@ -18,8 +18,11 @@ const paths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
   return paths.map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: new Date(),
+    lastModified,
+    changeFrequency: path === '' || path === '/services/sarah' ? 'weekly' : 'monthly',
+    priority: path === '' ? 1 : path === '/services/sarah' ? 0.9 : 0.7,
   }));
 }
