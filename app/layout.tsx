@@ -1,27 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Outfit } from 'next/font/google';
+import { DM_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { Layout } from '../components/Site';
 import { JsonLd } from '../components/JsonLd';
 import { DEFAULT_DESCRIPTION, SITE_URL } from '../lib/site';
 
-const sans = Outfit({
+const sans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-outfit',
+  variable: '--font-dm',
 });
 
-const serif = Fraunces({
+const display = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['500', '600'],
-  style: ['normal', 'italic'],
+  weight: ['500', '600', '700'],
   display: 'swap',
-  variable: '--font-fraunces',
+  variable: '--font-space',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#f3efe6',
+  themeColor: '#070707',
   width: 'device-width',
   initialScale: 1,
 };
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
       <body>
         <a className="skip" href="#content">Skip to content</a>
         <JsonLd />

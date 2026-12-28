@@ -106,7 +106,7 @@ export function FinalBand({
     <section className="final-band">
       <div className="shell final-band-grid">
         <div>
-          <p className="eyebrow on-dark">Next step</p>
+          <p className="eyebrow light-eyebrow">Next step</p>
           <h2>{title}</h2>
         </div>
         <div>
