@@ -3,11 +3,13 @@ import Link from 'next/link';
 import GetStartedForm from './GetStartedForm';
 import { BookCall, PageHero } from '../../components/marketing';
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata: Metadata = pageMetadata({
   title: 'Get started',
   description: 'Tell Solomon Media Group about your business, or book a 15-minute discovery call. Pricing depends on call volume and is quoted on the call.',
-  alternates: { canonical: 'https://solomedia.group/get-started' },
-};
+  path: '/get-started',
+});
 
 export default function GetStarted() {
   return (

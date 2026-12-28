@@ -1,26 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CallActions, CallExample, FinalBand, RuleList } from '../components/marketing';
+import TalkToSarahTrigger from '../components/talk-to-sarah/TalkToSarahTrigger';
 import { HOME_DESCRIPTION } from '../lib/site';
+import { pageMetadata } from '../lib/seo';
 
-export const metadata: Metadata = {
-  title: 'AI receptionist for local businesses',
+export const metadata: Metadata = pageMetadata({
+  title: 'AI receptionist for local businesses | Solomon Media Group',
   description: HOME_DESCRIPTION,
-  openGraph: {
-    title: 'Sarah, an AI receptionist for local businesses',
-    description: HOME_DESCRIPTION,
-    url: 'https://solomedia.group',
-    siteName: 'Solomon Media Group',
-    type: 'website',
-    locale: 'en_US',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Sarah, an AI receptionist for local businesses',
-    description: HOME_DESCRIPTION,
-  },
-  alternates: { canonical: 'https://solomedia.group' },
-};
+  path: '/',
+  absoluteTitle: true,
+});
 
 const problems = [
   {
@@ -112,6 +102,9 @@ export default function Home() {
               Sarah answers the phone when your team cannot. She handles routine questions, books appointments, and routes anything urgent to a person — without adding another full-time employee.
             </p>
             <CallActions />
+            <div className="actions">
+              <TalkToSarahTrigger />
+            </div>
             <p className="hero-note">
               15 minutes. <a href="#pricing">Pricing depends on your call volume.</a>
             </p>

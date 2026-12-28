@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Outfit } from 'next/font/google';
 import './globals.css';
 import { Layout } from '../components/Site';
+import { JsonLd } from '../components/JsonLd';
 import { DEFAULT_DESCRIPTION, SITE_URL } from '../lib/site';
 
 const sans = Outfit({
@@ -28,7 +29,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Solomon Media Group',
+    default: 'AI receptionist for local businesses | Solomon Media Group',
     template: '%s | Solomon Media Group',
   },
   description: DEFAULT_DESCRIPTION,
@@ -38,32 +39,23 @@ export const metadata: Metadata = {
     shortcut: '/icon.svg',
     apple: '/icon.svg',
   },
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: 'website',
     siteName: 'Solomon Media Group',
     locale: 'en_US',
+    title: 'AI receptionist for local businesses | Solomon Media Group',
+    description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
   },
   twitter: {
     card: 'summary_large_image',
+    title: 'AI receptionist for local businesses | Solomon Media Group',
+    description: DEFAULT_DESCRIPTION,
   },
   robots: { index: true, follow: true },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Solomon Media Group',
-  url: SITE_URL,
-  email: 'info@solomedia.group',
-  description: DEFAULT_DESCRIPTION,
-  areaServed: 'United States',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Wichita',
-    addressRegion: 'KS',
-    addressCountry: 'US',
-  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -71,8 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <a className="skip" href="#content">Skip to content</a>
+        <JsonLd />
         <Layout>{children}</Layout>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );

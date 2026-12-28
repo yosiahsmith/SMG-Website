@@ -1,9 +1,12 @@
 import Link from 'next/link';
 
-export const metadata = {
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata = pageMetadata({
   title: 'Terms of Service',
   description: 'Terms of Service for Solomon Media Group. Effective September 15, 2025.',
-};
+  path: '/terms',
+});
 
 export default function TermsOfService() {
   return (

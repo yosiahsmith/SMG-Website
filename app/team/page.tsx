@@ -2,7 +2,13 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import TeamGrid, { TeamMember } from '../../components/TeamGrid';
 
-export const metadata = { title: 'Team', description: 'Yosiah Smith and Sarah, the AI receptionist, at Solomon Media Group in Wichita, Kansas.', alternates: { canonical: 'https://solomedia.group/team' } };
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Team',
+  description: 'Yosiah Smith and Sarah, the AI receptionist, at Solomon Media Group in Wichita, Kansas.',
+  path: '/team',
+});
 
 const members: TeamMember[] = [
   { name: 'Yosiah Smith', email: 'ysmith@solomedia.group', title: 'FOUNDER', position: 'CEO', pfp: '', overview: 'Building SMG around growth infrastructure, automatic reception, acquisition, and the systems that connect them.', bio: 'Focused on building useful technology and scalable systems that turn business growth into something repeatable.' },

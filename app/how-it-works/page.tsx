@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CallActions, FinalBand, PageHero, RuleList } from '../../components/marketing';
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata: Metadata = pageMetadata({
   title: 'How it works',
   description: 'How Solomon Media Group sets up Sarah, an AI receptionist, and how lead acquisition fits. Start with a 15-minute discovery call.',
-  alternates: { canonical: 'https://solomedia.group/how-it-works' },
-};
+  path: '/how-it-works',
+});
 
 const steps = [
   { title: 'Book a quick call', text: 'Fifteen minutes on how your phones work today, what a good new customer looks like, and where demand currently falls off.' },

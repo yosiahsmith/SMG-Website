@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CallActions, FinalBand, PageHero, RuleList } from '../../../components/marketing';
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../../../lib/seo';
+
+export const metadata: Metadata = pageMetadata({
   title: 'Lead acquisition',
   description: 'Lead acquisition from Solomon Media Group connects paid campaigns, qualification, and booking. Monthly retainer. Book a 15-minute call for a quote.',
-  alternates: { canonical: 'https://solomedia.group/services/lead-generation' },
-};
+  path: '/services/lead-generation',
+});
 
 const pieces = [
   { title: 'Acquire', text: 'Put the offer in front of the right market with a campaign built around the economics of the business, including Meta ads when that is the right channel.' },

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { CallActions, FinalBand, PageHero } from '../../components/marketing';
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../../lib/seo';
+
+export const metadata: Metadata = pageMetadata({
   title: 'About',
   description: 'Solomon Media Group, based in Wichita, Kansas, builds Sarah, an AI receptionist for local businesses, and lead acquisition on monthly retainers.',
-  alternates: { canonical: 'https://solomedia.group/about' },
-};
+  path: '/about',
+});
 
 export default function About() {
   return (
