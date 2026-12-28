@@ -6,9 +6,10 @@ import { HOME_DESCRIPTION } from '../lib/site';
 import { pageMetadata } from '../lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'AI receptionist for local businesses',
+  title: 'AI receptionist for local businesses | Solomon Media Group',
   description: HOME_DESCRIPTION,
   path: '/',
+  absoluteTitle: true,
 });
 
 const problems = [
