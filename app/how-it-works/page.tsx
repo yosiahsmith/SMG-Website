@@ -1,48 +1,62 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { CallActions, FinalBand, PageHero, RuleList } from '../../components/marketing';
 
-export const metadata = { title: 'How It Works', description: 'See how Solomon Media Group connects acquisition, qualification, booking, and optimization into one growth system.' };
+export const metadata: Metadata = {
+  title: 'How it works',
+  description: 'How Solomon Media Group sets up Sarah, an AI receptionist, and how lead acquisition fits. Start with a 15-minute discovery call.',
+  alternates: { canonical: 'https://solomedia.group/how-it-works' },
+};
 
 const steps = [
-  ['01', 'Understand', 'We start with your business: what you sell, who you want, the economics of the offer, and where demand currently breaks down.'],
-  ['02', 'Acquire', 'We put the right offer in front of the right market through a paid acquisition system built around qualified demand.'],
-  ['03', 'Qualify', 'Raw inquiries become usable opportunities through qualification, routing, and the information your team actually needs.'],
-  ['04', 'Book', 'The next step is made clear—whether that means a call, appointment, or booked job—so opportunities do not sit untouched.'],
-  ['05', 'Improve', 'We use performance and customer information to identify bottlenecks and improve the system over time.'],
+  { title: 'Book a quick call', text: 'Fifteen minutes on how your phones work today, what a good new customer looks like, and where demand currently falls off.' },
+  { title: 'We learn the desk', text: 'Services, hours, the questions you hear every day, what should be booked, and what should be transferred to a person.' },
+  { title: 'Sarah goes to work', text: 'She answers in the way we set up for your business. You stay on a monthly retainer. Pricing depends on call volume.' },
+  { title: 'We adjust it', text: 'As you hear what callers actually ask, you tell us what to change. The desk should get more useful, not stay frozen on day one.' },
 ];
 
 export default function HowItWorks() {
   return (
-    <main className="page how-page">
+    <main className="page">
       <div className="shell">
-        <span className="eyebrow">HOW IT WORKS</span>
-        <h1>From attention to opportunity.</h1>
-        <p className="lead">A growth system should have somewhere for demand to go. SMG connects the pieces between acquisition and the actual business outcome.</p>
+        <PageHero
+          eyebrow="How it works"
+          title={<>From a ringing phone to <em>a next step.</em></>}
+          lead="Sarah is there so a call has somewhere to go: an answer, an appointment, or a person. The discovery call is how we find out if that is what you need."
+        >
+          <CallActions />
+        </PageHero>
 
-        <section className="flow-visual" aria-label="SMG growth flow">
-          <div><span>01</span><strong>ATTENTION</strong><small>Paid acquisition</small></div>
-          <i />
-          <div><span>02</span><strong>INTEREST</strong><small>Lead capture</small></div>
-          <i />
-          <div><span>03</span><strong>QUALIFIED</strong><small>Lead qualification</small></div>
-          <i />
-          <div><span>04</span><strong>BOOKED</strong><small>Call / appointment</small></div>
+        <section aria-labelledby="steps-title">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Sarah</p>
+              <h2 id="steps-title">Four steps. No package to decode.</h2>
+            </div>
+            <p>You will know after the call whether we should set her up, look at lead acquisition, or stop there.</p>
+          </div>
+          <RuleList items={steps} />
         </section>
 
-        <section className="process-section">
-          <div className="section-head compact-head"><div><span className="eyebrow">THE PROCESS</span><h2>No black box.<br />Just connected steps.</h2></div><p>Every part exists to move a potential customer closer to a real conversation or transaction.</p></div>
-          <div className="process-list">
-            {steps.map(([n, title, text]) => <div className="process-row" key={n}><span className="process-no">{n}</span><h3>{title}</h3><p>{text}</p></div>)}
+        <section className="section">
+          <div className="split">
+            <div>
+              <p className="eyebrow">Where ads fit</p>
+              <h2>Answering helps the calls you already get.</h2>
+              <p style={{ marginTop: 16 }}>Lead acquisition is the other retainer: paid campaigns, qualification, and booking. It is a separate offer. Some businesses need Sarah first. Some need more of the right people calling.</p>
+              <p style={{ marginTop: 16 }}>
+                <Link className="text-link" href="/services/sarah">Explore Sarah</Link>
+              </p>
+            </div>
+            <div className="info-card">
+              <p className="eyebrow">The loop</p>
+              <h3>Answer. Qualify. Book. Adjust.</h3>
+              <p>If we are running acquisition as well, the same idea extends one step earlier: put the offer in front of the right people, then make sure someone — Sarah or your team — takes the next step.</p>
+            </div>
           </div>
         </section>
-
-        <section className="two-track">
-          <div><span className="eyebrow">WHERE SARAH FITS</span><h2>Acquisition brings demand in.<br />Sarah helps answer it.</h2><p>Lead Acquisition and Sarah are separate offerings, but they share the same philosophy: create demand, capture it, and make sure a real person or system takes the next step.</p><Link className="textlink" href="/services/sarah">Explore Sarah <ArrowRight size={15} /></Link></div>
-          <div className="track-card"><span>THE LOOP</span><strong>Acquire</strong><b>→</b><strong>Qualify</strong><b>→</b><strong>Book</strong><b>→</b><strong>Improve</strong></div>
-        </section>
-
-        <div className="actions page-actions"><Link className="btn" href="/get-started">See if we're a fit <ArrowUpRight size={16} /></Link></div>
       </div>
+      <FinalBand />
     </main>
   );
 }

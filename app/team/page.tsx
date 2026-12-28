@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import TeamGrid, { TeamMember } from '../../components/TeamGrid';
 
-export const metadata = { title: 'Meet the Team', description: 'Meet the people and agents building Solomon Media Group.' };
+export const metadata = { title: 'Team', description: 'Yosiah Smith and Sarah, the AI receptionist, at Solomon Media Group in Wichita, Kansas.', alternates: { canonical: 'https://solomedia.group/team' } };
 
 const members: TeamMember[] = [
   { name: 'Yosiah Smith', email: 'ysmith@solomedia.group', title: 'FOUNDER', position: 'CEO', pfp: '', overview: 'Building SMG around growth infrastructure, automatic reception, acquisition, and the systems that connect them.', bio: 'Focused on building useful technology and scalable systems that turn business growth into something repeatable.' },
-  { name: 'Sarah', email: 'info@solomedia.group', title: 'AUTOMATIC AGENT', position: 'RECEPTIONIST', pfp: '/sarah/sarah-portrait.webp', overview: "SMG's flagship Automatic Receptionist for inbound calls, scheduling, confirmations, and transfers.", bio: 'Built to give callers a professional first response, collect the right information, and keep the next step moving when your team is busy.' },
+  { name: 'Sarah', email: 'info@solomedia.group', title: 'AUTOMATIC AGENT', position: 'RECEPTIONIST', pfp: '', overview: "SMG's flagship Automatic Receptionist for inbound calls, scheduling, confirmations, and transfers.", bio: 'Built to give callers a professional first response, collect the right information, and keep the next step moving when your team is busy.' },
 ];
 
 export default function Team() {

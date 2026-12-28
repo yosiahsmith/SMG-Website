@@ -1,87 +1,89 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowUpRight, ArrowRight, Phone, CalendarDays, MessageSquareText, ArrowLeftRight } from 'lucide-react';
+import { CallActions, CallExample, FinalBand, PageHero, RuleList } from '../../../components/marketing';
 
-export const metadata = {
-  title: 'Sarah Automatic Receptionist',
-  description: 'Meet Sarah, Solomon Media Group’s Automatic Receptionist for inbound calls, scheduling, confirmations, and transfers.',
+export const metadata: Metadata = {
+  title: 'Sarah, AI receptionist',
+  description: 'Sarah answers inbound calls, books appointments, confirms them, and transfers urgent conversations for local businesses. Book a 15-minute discovery call.',
+  openGraph: {
+    title: 'Sarah, an AI receptionist',
+    description: 'Sarah answers inbound calls, books appointments, and routes urgent conversations. Pricing depends on call volume. Book a 15-minute discovery call.',
+    url: 'https://solomedia.group/services/sarah',
+  },
+  alternates: { canonical: 'https://solomedia.group/services/sarah' },
 };
 
-const capabilities = [
-  ['01', 'Answers calls', 'Give callers a professional first response without forcing your team to answer every routine call.'],
-  ['02', 'Schedules', 'Connect conversations to appointment booking and make the next step easy for the caller.'],
-  ['03', 'Confirms', 'Help reduce missed appointments with confirmation communication after scheduling.'],
-  ['04', 'Transfers', 'Route calls and escalate situations when a human needs to step in.'],
+const does = [
+  { title: 'Answers', text: 'Gives callers a professional first response without making your team pick up every routine call.' },
+  { title: 'Books', text: 'Connects the conversation to an appointment when that is the right next step.' },
+  { title: 'Confirms', text: 'Follows a booking with a confirmation so the appointment is less likely to be forgotten.' },
+  { title: 'Transfers', text: 'Routes the call when a person needs to step in, instead of leaving the caller in a loop.' },
+];
+
+const faqs = [
+  { q: 'Is there a public price?', a: 'No. Pricing depends on your call volume. Book a quick call and we will give you a quote.' },
+  { q: 'Can she use our hours and services?', a: 'Yes. Sarah is set up around your business information, services, hours, policies, and how you want booking to work.' },
+  { q: 'What if we also need more calls coming in?', a: 'Lead acquisition is a separate monthly retainer. We can talk about that on the same discovery call.' },
 ];
 
 export default function Sarah() {
   return (
-    <main className="page service-detail-page sarah-detail">
+    <main className="page">
       <div className="shell">
-        <section className="sarah-hero">
-          <div className="sarah-hero-copy">
-            <span className="eyebrow">SMG / SARAH / AUTOMATIC RECEPTIONIST</span>
-            <h1>Never let a ringing phone<br /><em>become a lost opportunity.</em></h1>
-            <p className="lead">Sarah is SMG's Automatic Receptionist, built to handle inbound conversations, scheduling, confirmations, transfers, and the routine work that keeps your team from answering every call.</p>
-            <div className="actions page-actions">
-              <Link className="btn" href="/get-started">Get Sarah <ArrowUpRight size={16} /></Link>
-              <a className="text-link" href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer">Schedule a Discovery Call <ArrowUpRight size={15} /></a>
+        <div className="hero-grid">
+          <PageHero
+            eyebrow="Sarah · AI receptionist"
+            title={<>Never let a ringing phone <em>become a missed job.</em></>}
+            lead="Sarah answers inbound calls, handles routine questions, books appointments, sends confirmations, and transfers the conversations that need a person."
+          >
+            <CallActions secondaryLabel="Get started" />
+          </PageHero>
+          <CallExample />
+        </div>
+
+        <section className="section" aria-labelledby="sarah-does">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">What Sarah does</p>
+              <h2 id="sarah-does">Built around your desk, not a generic script.</h2>
+            </div>
+            <p>We tailor her to your services, hours, policies, and the calls you want a person to take.</p>
+          </div>
+          <RuleList items={does} />
+        </section>
+
+        <section className="section" id="pricing" aria-labelledby="sarah-price">
+          <div className="price-panel">
+            <div>
+              <p className="eyebrow">Pricing</p>
+              <h2 id="sarah-price">Pricing depends on your call volume.</h2>
+              <p>Book a quick call and we will give you a quote.</p>
+            </div>
+            <div className="aside">
+              <strong>A short discovery call is where we talk through pricing for your business.</strong>
+              <CallActions />
             </div>
           </div>
-          <div className="sarah-hero-visual">
-            <div className="sarah-portrait-frame">
-              <img src="/sarah/sarah-portrait.webp" alt="Sarah, Solomon Media Group's Automatic Receptionist" />
-              <div className="sarah-image-badge">
-                <span>ACTIVE AGENT</span>
-                <strong>Sarah</strong>
-              </div>
-            </div>
-          </div>
         </section>
 
-        <section className="sarah-console">
-          <div className="console-head"><span>LIVE RECEPTIONIST</span><i /></div>
-          <div className="console-grid">
-            <div className="console-call"><Phone size={19} /><span>INBOUND CALL</span><strong>“How can I help you today?”</strong><small>Sarah responds, understands the request, and moves the caller toward the right next step.</small></div>
-            <div className="console-actions"><div><CalendarDays /><span>BOOK</span></div><div><MessageSquareText /><span>CONFIRM</span></div><div><ArrowLeftRight /><span>TRANSFER</span></div></div>
+        <section className="section" aria-labelledby="sarah-faq">
+          <div className="section-head">
+            <h2 id="sarah-faq">A few practical questions</h2>
           </div>
+          <div className="faq-list">
+            {faqs.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+          <p style={{ marginTop: 28 }}>
+            <Link className="text-link" href="/services">Back to services</Link>
+          </p>
         </section>
-
-        <section className="sarah-gallery-section">
-          <div className="section-head compact-head">
-            <div><span className="eyebrow">MEET SARAH</span><h2>One receptionist.<br /><em>Every side of the job.</em></h2></div>
-            <p>Sarah can be presented as part of the brand, part of the front desk, and part of the workflow your customers experience.</p>
-          </div>
-          <div className="sarah-gallery-frame">
-            <img src="/sarah/sarah-gallery.webp" alt="Sarah in four professional receptionist settings wearing a headset" />
-            <div className="sarah-gallery-caption">Professional. Warm. Always ready to answer.</div>
-          </div>
-        </section>
-
-        <section className="detail-process">
-          <div className="section-head compact-head">
-            <div><span className="eyebrow">WHAT SARAH DOES</span><h2>A receptionist<br />built around your business.</h2></div>
-            <p>Sarah is tailored around your business information, services, hours, policies, and booking behavior.</p>
-          </div>
-          <div className="process-list">
-            {capabilities.map(([n,t,d]) => <div className="process-row" key={n}><span className="process-no">{n}</span><h3>{t}</h3><p>{d}</p></div>)}
-          </div>
-        </section>
-
-        <section className="pricing-panel">
-          <div>
-            <span className="eyebrow">SARAH</span>
-            <h2>Pricing depends on your call volume.</h2>
-            <p><a href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer">Book a quick call and we'll give you a quote.</a></p>
-          </div>
-          <div className="pricing-side">
-            <span>NEXT STEP</span>
-            <strong>A short discovery call is the place to talk through pricing for your business.</strong>
-            <a className="btn" href="https://calendly.com/solomedia-group/new-meeting-1" target="_blank" rel="noreferrer">Book a quick call</a>
-          </div>
-        </section>
-
-        <div className="actions page-actions"><Link className="text-link" href="/services">Back to services <ArrowRight size={15} /></Link></div>
       </div>
+      <FinalBand title="Put Sarah on the phones you cannot cover." />
     </main>
   );
 }
