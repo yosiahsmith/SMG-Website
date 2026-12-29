@@ -13,6 +13,7 @@
   --danger: #ffb4ae;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
   --nav-h: 72px;
+  --divider: min(1120px, calc(100% - 40px));
   --serif: var(--font-space), 'Space Grotesk', 'Segoe UI', sans-serif;
   --sans: var(--font-dm), 'DM Sans', 'Segoe UI', sans-serif;
   --radius: 18px;
@@ -205,6 +206,20 @@ p { margin: 0; }
 }
 
 .section { padding: 88px 0; border-top: 1px solid var(--line); }
+main > .section {
+  position: relative;
+  border-top: 0;
+}
+main > .section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--divider);
+  transform: translateX(-50%);
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -486,10 +501,20 @@ p { margin: 0; }
 }
 
 .footer {
+  position: relative;
   background: #070707;
   color: #f5f5f3;
   padding: 64px 0 28px;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--divider);
+  transform: translateX(-50%);
   border-top: 1px solid var(--line);
+  pointer-events: none;
 }
 .footgrid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
 .footer h2, .footer h3, .footer h4 {
@@ -563,7 +588,7 @@ p { margin: 0; }
 }
 
 @media (max-width: 680px) {
-  :root { --nav-h: 64px; }
+  :root { --nav-h: 64px; --divider: min(1120px, calc(100% - 32px)); }
   .shell { width: min(1120px, calc(100% - 32px)); }
   .problem-grid, .include-grid, .industry-grid, .card-grid, .careers-grid,
   .contact-form-grid, .application-grid { grid-template-columns: 1fr; }
